@@ -79,6 +79,7 @@ jobs:
       # Once the package is live and the trusted publisher is configured, delete the
       # secret: OIDC takes over on its own and nothing long-lived remains.
       - name: Publish
-        run: npm publish --access public
+        # --loglevel verbose prints npm's OIDC exchange result, so an auth failure says why.
+        run: npm publish --access public --loglevel verbose
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
