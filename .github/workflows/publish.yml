@@ -44,6 +44,11 @@ jobs:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
 
+      # Trusted publishing (OIDC) needs npm 11.5.1 or later. Node 22 ships npm 10, which
+      # never attempts the OIDC exchange, so publish fails with ENEEDAUTH. Upgrade first.
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@11 && npm --version
+
       # No dependencies to install — the package ships zero. `npm ci` would fail without
       # a lockfile, so the test suite runs directly against Node's built-in runner.
       - name: Test
